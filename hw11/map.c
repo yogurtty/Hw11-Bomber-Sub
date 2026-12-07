@@ -1,10 +1,6 @@
-#include <stdio.h>
 #include <map.h>
 
-/*
- *
- *
- */
+#include <stdio.h>
 
 typedef enum err {
   MALLOC_FAIL,
@@ -39,14 +35,16 @@ typedef struct pos_node {
   pos_node *right;
 } pos_node_t;
 
+/*
 int render() {
   return 0;
 }
+ */
 
 /*
  * This is for my is in danger tree
  * if a node is in danger a bomb should use insert to add every tile to here
- * so a bomb at (0,0) with radius 2 adds 
+ * so a bomb at (0,0) with radius 2 adds
  * (0,0), (0,1), (0, 2), (0, -1), (0, -2), (1, 0), (2, 0), (-1, 0), (-2, 0)
  * it shouldn't add if something is inbetween the bomb and the position
  */
@@ -74,9 +72,6 @@ int insert(pos_node_t **root, position_t pos) {
 } /* insert() */
 
 /*
- *
- */
-
 void tree_free(pos_node_t **root) {
   f (root == NULL) {
 
@@ -87,16 +82,18 @@ void tree_free(pos_node_t **root) {
   tree_free(&((*root)->left));
   tree_free(&((*root)->right));
   free(*root);
-  *root = NULL;
-} /* tree_free() */
+  root = NULL;
+} tree_free()
+ */
 
 /*
- *
- * leetcode 450
+ * this =
+ * leetcode
+ * 450
  */
 
 pos_node_t *delete_node(pos_node_t **root, positon_t pos) {
-  if (root == NULL || *root == NULL ) {
+  if ((root == NULL) || (*root == NULL)) {
     return NULL;
   }
   pos_node_t *rot = *root;
@@ -110,7 +107,6 @@ pos_node_t *delete_node(pos_node_t **root, positon_t pos) {
     return delete_node(&((*root)->right), pos);
   }
   else {
-    //found node to delete
     if (!rot->left) {
       *root = rot->right;
       rot->right = NULL;
@@ -130,6 +126,3 @@ pos_node_t *delete_node(pos_node_t **root, positon_t pos) {
     return delete_node(&((*root)->right), successor->pos);
   }
 } /* delete_node() */
-
-
-
