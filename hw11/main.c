@@ -4,6 +4,10 @@
 
 #define COLS (18)
 #define ROWS (14)
+#define WIN_W (720)
+#define WIN_H (624)
+#define COLOR (100)
+#define NO (-1)
 
 /*
  * This function initializes the SDL window, creates the
@@ -23,21 +27,22 @@ int main(int argc, char *argv[]) {
 
   // create the window
 
-  SDL_Window *window = SDL_CreateWindow("titletitletitle",
+  SDL_Window *window = SDL_CreateWindow("BomberSub!",
                                         SDL_WINDOWPOS_CENTERED,
                                         SDL_WINDOWPOS_CENTERED,
+                                        WIN_W, WIN_H,
                                         SDL_WINDOW_SHOWN);
   if (window == NULL) {
     fprintf(stderr, "SDL_Error: %s\n", SDL_GetError());
     SDL_Quit();
     return 1;
   }
-  printf("created window\n\n");
+  printf("Created window! Press CTRL + C to exit.\n");
 
   // create renderer
 
   SDL_Renderer *renderer = SDL_CreateRenderer(
-    window, -1, SDL_RENDERER_ACCELERATED |
+    window, NO, SDL_RENDERER_ACCELERATED |
                 SDL_RENDERER_PRESENTVSYNC);
   if (renderer == NULL) {
     fprintf(stderr, "SDL_Error: %s\n", SDL_GetError());
@@ -51,7 +56,7 @@ int main(int argc, char *argv[]) {
   int running = 1;
 
   while (running) {
-    SDL_Event event;
+    SDL_Event event = {0};
 
     // poll events from the queue
 
@@ -60,7 +65,7 @@ int main(int argc, char *argv[]) {
         running = 0;
       }
 
-      SDL_SetRenderDrawColor(renderer, 100, 230, 60, 60);
+      SDL_SetRenderDrawColor(renderer, COLOR, COLOR, COLOR, COLOR);
       SDL_RenderClear(renderer);
       SDL_RenderPresent(renderer);
      }
